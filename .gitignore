@@ -1,0 +1,16 @@
+target/
+*.exe
+*.pdb
+*.zip
+dist/
+*.log
+*.jsonl
+.env*
+.vs/
+.idea/
+.cursor/
+.redamp-task/
+perf/
+Thumbs.db
+desktop.ini
+windows/release/

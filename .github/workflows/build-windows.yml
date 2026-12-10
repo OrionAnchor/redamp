@@ -1,0 +1,64 @@
+name: Build Portable Windows EXE (RedAmp Rust)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Compile Portable Pure Rust RedAmp.exe
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust (MSVC x64)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: windows
+
+      - name: Build Standalone Portable RedAmp.exe (Release)
+        working-directory: windows
+        shell: pwsh
+        run: |
+          $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
+          $registry = Join-Path $cargoHome 'registry\src'
+          $rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $env:USERPROFILE '.rustup' }
+          $root = (Resolve-Path .).Path
+          $pairs = @(
+            @("\\?\$registry", '/vendor'),
+            @($registry, '/vendor'),
+            @("\\?\$rustupHome", '/rustup'),
+            @($rustupHome, '/rustup'),
+            @("\\?\$root", '/redamp'),
+            @($root, '/redamp')
+          )
+          $flags = foreach ($pair in $pairs) {
+            "--remap-path-prefix=$($pair[0])=$($pair[1])"
+            $fwd = $pair[0].Replace('\', '/')
+            if ($fwd -ne $pair[0]) { "--remap-path-prefix=$fwd=$($pair[1])" }
+          }
+          $env:RUSTFLAGS = (($flags | Where-Object { $_ }) -join ' ') + ' -C link-arg=/DEBUG:NONE'
+          cargo build --release --target x86_64-pc-windows-msvc
+
+      - name: Stage Portable Executable
+        working-directory: windows
+        run: |
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          Copy-Item target\x86_64-pc-windows-msvc\release\redamp.exe release\RedAmp-Windows-Portable.exe
+          Get-Item release\RedAmp-Windows-Portable.exe | Select-Object Name,Length
+
+      - name: Upload RedAmp-Windows-Portable.exe Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RedAmp-Windows-Portable-EXE
+          path: windows/release/RedAmp-Windows-Portable.exe
+          retention-days: 30
