@@ -10,6 +10,7 @@ A YouTube player for Windows with real audio enhancement, for YouTube Premium me
 [![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)](https://github.com/OrionAnchor/redamp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/OrionAnchor/redamp)](https://github.com/OrionAnchor/redamp/releases/latest)
+[![Follow on X](https://img.shields.io/badge/follow-%40OrionAnchor-000?logo=x)](https://x.com/OrionAnchor)
 
 RedAmp is a small native Windows app for [YouTube Music](https://music.youtube.com). It keeps the real YouTube player on screen and shapes the sound on your PC: EQ, bass, space, and a harmonic air shelf called Sound Enhancer. It does not raise YouTube's bitrate, and it does not replace YouTube's player with a copy.
 
@@ -171,7 +172,9 @@ Leave your user-profile folder out of the list. A shorter prefix would match fir
 
 ## Contact
 
-Questions or issues: [orion@orionanchor.com](mailto:orion@orionanchor.com)
+<p align="center">
+  <a href="https://x.com/OrionAnchor"><img src="docs/follow-on-x.png" alt="Follow @OrionAnchor on X" width="600"></a>
+</p>
 
 Bugs and requests: [github.com/OrionAnchor/redamp/issues](https://github.com/OrionAnchor/redamp/issues)
 
